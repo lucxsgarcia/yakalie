@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakalie — feito à mão, com carinho</title>
+<meta name="description" content="Peças artesanais e personalizadas, feitas sob encomenda. Monte seu pedido e fale com a gente pelo WhatsApp.">
+<meta name="theme-color" content="#fbd3e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#fbd3e3;--verde:#d5efd0;--azul:#cfe8f7;--amarelo:#fff4b8;--texto:#4a4458;--suave:#8a8498;--fundo:#fffdf7;--papel:#fff;--zap:#bfeccb;--zapb:#6bbf86;--raio:18px}
+:root[data-tema="dark"]{--rosa:#5a3a4a;--verde:#34493a;--azul:#34495a;--amarelo:#5a5434;--texto:#f1ecf5;--suave:#b5aec4;--fundo:#1f1b26;--papel:#2b2634;--zap:#2f5a3e;--zapb:#4f9a69}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:Quicksand,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.5}
+header{background:linear-gradient(90deg,var(--rosa),var(--amarelo));padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,h3{font-family:Fredoka,Quicksand,system-ui,sans-serif}
+h1{margin:0;font-size:1.5rem}
+h2{margin-top:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--texto)}
+nav button,.btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;color:var(--texto);background:var(--papel)}
+nav button.ativo{background:var(--amarelo)}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 30px;scroll-margin-top:70px}
+.suave{color:var(--suave);margin:4px 0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{border-radius:var(--raio);overflow:hidden;background:var(--azul);box-shadow:0 2px 8px #0001;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0002}
+.card:nth-child(4n+2){background:var(--verde)}
+.card:nth-child(4n+3){background:var(--amarelo)}
+.card:nth-child(4n){background:var(--rosa)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--papel)}
+.info{padding:12px 14px 16px}
+.info h3{margin:4px 0}
+.preco{font-weight:700;font-size:1.1rem;margin:6px 0 10px}
+.tag{font-size:.8rem;background:var(--papel);border-radius:999px;padding:2px 10px}
+.btn{background:var(--papel);border:2px solid var(--texto)}
+.zap{background:var(--zap);border-color:var(--zapb);width:100%;padding:12px}
+.form{display:grid;gap:14px;max-width:520px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:10px 12px;border:2px solid var(--azul);border-radius:12px;background:var(--papel);color:var(--texto)}
+textarea{min-height:100px}
+.erro{color:#c0392b;min-height:1.4em;margin:0}
+#carrinho{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:var(--papel);box-shadow:-4px 0 20px #0002;transform:translateX(105%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding:16px}
+#carrinho.aberto{transform:none}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.topo button{border:0;background:none;font-size:1.4rem}
+#itens{flex:1;overflow-y:auto}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--azul)}
+.qtd{display:flex;align-items:center;gap:8px}
+.qtd button{border:0;background:var(--amarelo);border-radius:50%;width:28px;height:28px}
+.hero{text-align:center;padding:36px 16px;background:linear-gradient(135deg,var(--azul),var(--verde))}
+.hero h2{font-size:2rem;margin:0 0 6px}
+.acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-block;text-decoration:none;color:var(--texto);text-align:center}
+.acoes .zap{width:auto}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:2px solid var(--azul);background:var(--papel);border-radius:999px;padding:6px 14px}
+.chip.ativo{background:var(--verde);border-color:var(--verde)}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
+details{background:var(--azul);border-radius:14px;padding:12px 16px;margin:10px 0}
+details:nth-of-type(even){background:var(--verde)}
+summary{cursor:pointer;font-weight:700}
+footer{background:linear-gradient(90deg,var(--rosa),var(--amarelo));text-align:center;padding:32px 16px}
+footer h2{margin:0 0 6px}
+#zoom{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+#zoom img{max-width:92%;max-height:92%;border-radius:12px}
+#gradeGaleria img{cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎀 Yakalie</h1>
+  <nav>
+    <button data-aba="produtos" class="ativo">Produtos</button>
+    <button data-aba="galeria">Galeria</button>
+    <button data-aba="personalizado">Pedido personalizado</button>
+    <button id="tema" aria-label="Alternar tema claro/escuro">🌙</button>
+    <button id="abrirCarrinho">🛒 <span id="qtd">0</span></button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Feito à mão, com carinho ✨</h2>
+  <p>Peças artesanais e personalizadas, criadas sob encomenda para você.</p>
+  <div class="acoes">
+    <button class="btn" data-aba="produtos">Ver produtos</button>
+    <button class="btn" data-aba="personalizado">Pedir personalizado</button>
+  </div>
+</div>
+
+<main>
+  <section id="produtos">
+    <h2>Nossos produtos</h2>
+    <div id="filtros" class="filtros"></div>
+    <div id="gradeProdutos" class="grade"><p>Carregando…</p></div>
+  </section>
+
+  <section id="galeria" hidden>
+    <h2>Galeria de trabalhos personalizados</h2>
+    <div id="gradeGaleria" class="grade"><p>Carregando…</p></div>
+  </section>
+
+  <section id="personalizado" hidden>
+    <h2>Pedido personalizado</h2>
+    <p class="suave">Conte o que você imagina e a gente responde com o orçamento.</p>
+    <div class="form">
+      <label>Seu nome <input id="pNome" type="text"></label>
+      <label>Tipo de pedido
+        <select id="pTipo">
+          <option value="">Escolha…</option>
+          <option>Controle</option><option>PS5</option><option>Caderno</option><option>Outro</option>
+        </select>
+      </label>
+      <label id="pOutroBox" hidden>Qual? <input id="pOutro" type="text"></label>
+      <label>Orçamento
+        <select id="pOrc">
+          <option>Prefiro receber o orçamento</option>
+          <option>Até R$ 50</option><option>R$ 50 a R$ 100</option>
+          <option>R$ 100 a R$ 200</option><option>Acima de R$ 200</option>
+        </select>
+      </label>
+      <label>Referências <textarea id="pRef" placeholder="Cores, ideias, links… (fotos você pode enviar direto na conversa)"></textarea></label>
+      <p class="erro" id="erro"></p>
+      <button class="btn zap" id="zapPersonalizado">Chamar no WhatsApp</button>
+    </div>
+  </section>
+</main>
+
+<section class="wrap" id="faq">
+  <h2>Dúvidas frequentes</h2>
+  <details><summary>Posso comprar direto pelo site?</summary>
+    <p>Por enquanto não. O site é a nossa vitrine: você escolhe os produtos, monta o carrinho e finaliza pelo WhatsApp, onde combinamos pagamento e entrega. Se preferir, também estamos na Shopee.</p></details>
+  <details><summary>Os pedidos são feitos à mão?</summary>
+    <p>Sim! Cada peça é feita à mão e com carinho, por isso podem existir pequenas variações de uma para outra. É o charme do artesanal.</p></details>
+  <details><summary>Os preços são finais?</summary>
+    <p>Os valores do site são do produto como aparece na foto. Personalizações adicionais têm custo a mais, combinado com você antes de começarmos.</p></details>
+  <details><summary>Quanto tempo demora?</summary>
+    <p>Como tudo é feito sob encomenda, o prazo varia de acordo com o pedido. Combinamos direto no WhatsApp.</p></details>
+  <details><summary>Como faço um pedido personalizado?</summary>
+    <p>Vá na aba Pedido personalizado, conte o que imagina e clique em Chamar no WhatsApp. A gente responde com o orçamento.</p></details>
+</section>
+
+<footer>
+  <h2>Vamos conversar? 💬</h2>
+  <p>Tire dúvidas, peça um orçamento ou finalize seu pedido.</p>
+  <div class="acoes">
+    <a class="btn zap" id="linkZap" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <a class="btn" id="linkShopee" target="_blank" rel="noopener">Comprar na Shopee</a>
+  </div>
+  <p class="suave">© Yakalie — feito à mão com carinho</p>
+</footer>
+
+<div id="zoom" hidden><img id="zoomImg" alt=""></div>
+
+<aside id="carrinho">
+  <div class="topo"><h2>Seu carrinho</h2><button id="fechar" aria-label="Fechar">✕</button></div>
+  <div id="itens"></div>
+  <p>Total: <strong id="total"></strong></p>
+  <button class="btn zap" id="zapCarrinho">Chamar no WhatsApp</button>
+</aside>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+const API_URL = "https://script.google.com/macros/s/AKfycbySphr22M2iBThlqaWw94MlB1JALOcQC1IDvPPUcP04Vtw_s9Vnqhwr5t4Se65NUbi6jA/exec";
+const WHATSAPP = "5519997782083";
+const SHOPEE = "COLE_AQUI_O_LINK_DA_LOJA_NA_SHOPEE";   // o botão some sozinho enquanto isto não for preenchido
+const LOJA = "Yakalie";
+// ====================================================================
+
+const CHAVE = "yakalie_carrinho";
+let produtos = [], carrinho = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => typeof v === "number" ? v : parseFloat(String(v).replace(/[^\d,.-]/g, "").replace(",", ".")) || 0;
+const brl = v => v.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+
+// ---- Abas ----
+function mostrar(aba) {
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== aba);
+  document.querySelectorAll("[data-aba]").forEach(b => b.classList.toggle("ativo", b.dataset.aba === aba));
+}
+document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => {
+  mostrar(b.dataset.aba);
+  if (b.closest(".hero")) document.querySelector("main").scrollIntoView({behavior: "smooth"});
+});
+
+// ---- API ----
+async function buscar(tipo) {
+  if (API_URL.startsWith("COLE")) throw new Error("Falta colocar a URL da API no código.");
+  const r = await fetch(API_URL + "?api=" + tipo);
+  const d = await r.json();
+  if (!Array.isArray(d)) throw new Error(d.erro || "Resposta inesperada da API.");
+  return d;
+}
+
+let filtro = "Todos";
+const ehDestaque = p => String(p.destaque).trim().toLowerCase() === "sim";
+
+async function carregarProdutos() {
+  try {
+    produtos = await buscar("produtos");
+    produtos.sort((a, b) => ehDestaque(b) - ehDestaque(a));
+    desenharProdutos();
+  } catch (e) {
+    $("gradeProdutos").innerHTML = "<p>Não foi possível carregar os produtos. " + esc(e.message) + "</p>";
+  }
+}
+
+function desenharProdutos() {
+  const cats = ["Todos", ...new Set(produtos.map(p => String(p.categoria || "").trim()).filter(Boolean))];
+  $("filtros").innerHTML = cats.length > 2
+    ? cats.map(c => `<button class="chip${c === filtro ? " ativo" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("") : "";
+  const lista = produtos.filter(p => filtro === "Todos" || String(p.categoria).trim() === filtro);
+  $("gradeProdutos").innerHTML = lista.length ? lista.map(p => `
+    <article class="card">
+      ${p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : ""}
+      <div class="info">
+        ${ehDestaque(p) ? '<span class="tag">⭐ Destaque</span>' : ""}
+        <h3>${esc(p.nome)}</h3>
+        <p class="suave">${esc(p.descricao)}</p>
+        <p class="preco">${brl(num(p.preco))}</p>
+        <button class="btn" data-add="${esc(p.id)}">Adicionar ao carrinho</button>
+      </div>
+    </article>`).join("") : "<p>Nenhum produto disponível no momento.</p>";
+}
+
+async function carregarGaleria() {
+  const g = $("gradeGaleria");
+  try {
+    const itens = (await buscar("galeria")).sort((a, b) => num(a.ordem) - num(b.ordem));
+    g.innerHTML = itens.length ? itens.map(i => `
+      <article class="card">
+        <img src="${esc(i.imagem)}" alt="${esc(i.legenda)}" loading="lazy">
+        ${i.legenda ? `<div class="info"><p>${esc(i.legenda)}</p></div>` : ""}
+      </article>`).join("") : "<p>Em breve, novos trabalhos por aqui!</p>";
+  } catch (e) {
+    g.innerHTML = "<p>Não foi possível carregar a galeria. " + esc(e.message) + "</p>";
+  }
+}
+
+// ---- Carrinho ----
+function desenharCarrinho() {
+  $("qtd").textContent = carrinho.reduce((s, i) => s + i.qtd, 0);
+  $("itens").innerHTML = carrinho.length ? carrinho.map(i => `
+    <div class="item">
+      <div><strong>${esc(i.nome)}</strong><br><span class="suave">${brl(i.preco)}</span></div>
+      <div class="qtd"><button data-menos="${esc(i.id)}">−</button>${i.qtd}<button data-mais="${esc(i.id)}">+</button></div>
+    </div>`).join("") : "<p class='suave'>Seu carrinho está vazio.</p>";
+  $("total").textContent = brl(carrinho.reduce((s, i) => s + i.preco * i.qtd, 0));
+  try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); } catch (e) {}
+}
+
+function mudar(id, delta) {
+  let item = carrinho.find(i => String(i.id) === id);
+  if (!item && delta > 0) {
+    const p = produtos.find(p => String(p.id) === id);
+    if (!p) return;
+    item = {id: String(p.id), nome: p.nome, preco: num(p.preco), qtd: 0};
+    carrinho.push(item);
+  }
+  if (!item) return;
+  item.qtd += delta;
+  carrinho = carrinho.filter(i => i.qtd > 0);
+  desenharCarrinho();
+}
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), mais = e.target.closest("[data-mais]"), menos = e.target.closest("[data-menos]");
+  if (add) { mudar(add.dataset.add, 1); $("carrinho").classList.add("aberto"); }
+  if (mais) mudar(mais.dataset.mais, 1);
+  if (menos) mudar(menos.dataset.menos, -1);
+  const cat = e.target.closest("[data-cat]");
+  if (cat) { filtro = cat.dataset.cat; desenharProdutos(); }
+  if (e.target.matches("#gradeGaleria img")) { $("zoomImg").src = e.target.src; $("zoom").hidden = false; }
+  else if (e.target.closest("#zoom")) $("zoom").hidden = true;
+});
+$("abrirCarrinho").onclick = () => $("carrinho").classList.add("aberto");
+$("fechar").onclick = () => $("carrinho").classList.remove("aberto");
+
+// ---- WhatsApp ----
+function enviarZap(texto) {
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
+}
+
+$("zapCarrinho").onclick = () => {
+  if (!carrinho.length) return;
+  const linhas = carrinho.map(i => `• ${i.qtd}x ${i.nome} — ${brl(i.preco * i.qtd)}`).join("\n");
+  const total = brl(carrinho.reduce((s, i) => s + i.preco * i.qtd, 0));
+  enviarZap(`Olá, ${LOJA}! 😊\nVim pelo site e gostaria de fazer este pedido:\n\n${linhas}\n\n*Total:* ${total}\n\nPodemos combinar o pagamento e a entrega?`);
+};
+
+$("pTipo").onchange = () => $("pOutroBox").hidden = $("pTipo").value !== "Outro";
+
+$("zapPersonalizado").onclick = () => {
+  const nome = $("pNome").value.trim();
+  let tipo = $("pTipo").value;
+  if (tipo === "Outro") tipo = $("pOutro").value.trim();
+  if (!nome || !tipo) { $("erro").textContent = "Preencha seu nome e o tipo de pedido."; return; }
+  $("erro").textContent = "";
+  const ref = $("pRef").value.trim() || "Sem referências por enquanto";
+  enviarZap(`Olá, ${LOJA}! 😊\nGostaria de fazer um pedido personalizado:\n\n*Nome:* ${nome}\n*Tipo de pedido:* ${tipo}\n*Orçamento:* ${$("pOrc").value}\n*Referências:* ${ref}`);
+};
+
+// ---- Tema claro/escuro ----
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  $("tema").textContent = tema === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem("yakalie_tema", tema); } catch (e) {}
+}
+let temaSalvo = null;
+try { temaSalvo = localStorage.getItem("yakalie_tema"); } catch (e) {}
+aplicarTema(temaSalvo || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("tema").onclick = () => aplicarTema(document.documentElement.dataset.tema === "dark" ? "light" : "dark");
+
+// ---- Rodapé ----
+$("linkZap").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(`Olá, ${LOJA}! 😊 Vim pelo site e queria tirar uma dúvida.`);
+if (SHOPEE.startsWith("COLE")) $("linkShopee").hidden = true; else $("linkShopee").href = SHOPEE;
+
+// ---- Início ----
+try { carrinho = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { carrinho = []; }
+desenharCarrinho();
+carregarProdutos();
+carregarGaleria();
+</script>
+</body>
+</html>
